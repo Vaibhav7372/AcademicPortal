@@ -20,6 +20,7 @@ from django.urls import path, include
 from students import views ,urls 
 from django.conf import settings
 from django.conf.urls.static import static
+from django.contrib.auth.views import LoginView, LogoutView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -28,6 +29,8 @@ urlpatterns = [
     path('student_form/', views.student_form, name='student_form'),
     path('update_student/<int:id>/', views.update_student, name='update_student'),
     path('delete_student/<int:id>/', views.delete_student, name='delete_student'),
+    path("login/", LoginView.as_view(template_name="login.html"), name="login"),
+    path("logout/", LogoutView.as_view(), name="logout"),
 
 ]
 

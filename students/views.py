@@ -10,7 +10,17 @@ from .serializers import PostSerializer
 from django.http import JsonResponse
 from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
+from django.contrib.auth.decorators import login_required
 
+@login_required
+def dashboard(request):
+    if request.user.groups.filter(name="Students").exists():
+        return redirect("student_dashboard")
+
+    if request.user.groups.filter(name="Teachers").exists():
+        return redirect("teacher_dashboard")
+
+    return redirect("/admin/")
 
 def index(request):
     sliders = HomeSlider.objects.filter(is_active=True)
@@ -55,31 +65,31 @@ def posts_page(request):
     return render(request, "posts.html")
 
 
-# api views
-client = ExternalAPIClient()
-class PostListCreateAPIView(APIView):
-    def get(self, request):
-        posts = client.get_users()  
-        return Response(posts, status=status.HTTP_200_OK)
+# # api views
+# client = ExternalAPIClient()
+# class PostListCreateAPIView(APIView):
+#     def get(self, request):
+#         posts = client.get_users()  
+#         return Response(posts, status=status.HTTP_200_OK)
 
-    def post(self, request):
-        serializer = PostSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        post = client.create_post(serializer.validated_data)
-        return Response(post, status=status.HTTP_201_CREATED)
+#     def post(self, request):
+#         serializer = PostSerializer(data=request.data)
+#         serializer.is_valid(raise_exception=True)
+#         post = client.create_post(serializer.validated_data)
+#         return Response(post, status=status.HTTP_201_CREATED)
 
 
-class PostRetrieveUpdateDeleteAPIView(APIView):
-    def get(self, request, post_id):
-        post = client.get_user(post_id)
-        return Response(post, status=status.HTTP_200_OK)
+# class PostRetrieveUpdateDeleteAPIView(APIView):
+#     def get(self, request, post_id):
+#         post = client.get_user(post_id)
+#         return Response(post, status=status.HTTP_200_OK)
 
-    def put(self, request, post_id):
-        serializer = PostSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        updated_post = client.update_post(post_id, serializer.validated_data)
-        return Response(updated_post, status=status.HTTP_200_OK)
+#     def put(self, request, post_id):
+#         serializer = PostSerializer(data=request.data)
+#         serializer.is_valid(raise_exception=True)
+#         updated_post = client.update_post(post_id, serializer.validated_data)
+#         return Response(updated_post, status=status.HTTP_200_OK)
 
-    def delete(self, request, post_id):
-        result = client.delete_post(post_id)
-        return Response(result, status=status.HTTP_204_NO_CONTENT)
+#     def delete(self, request, post_id):
+#         result = client.delete_post(post_id)
+#         return Response(result, status=status.HTTP_204_NO_CONTENT)

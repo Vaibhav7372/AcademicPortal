@@ -1,19 +1,28 @@
 from django.db import models
 from django.utils import timezone
+from django.contrib.auth.models import User
+
 
 class Student(models.Model):
+    
     STATUS_CHOICES = (
         ('active', 'Active'),
         ('inactive', 'Inactive'),
         ('graduated', 'Graduated'),
         ('suspended', 'Suspended'),
+        
     )
     GENDER_CHOICES = (
         ('male', 'Male'),
         ('female', 'Female'),
         ('other', 'Other'),
     )
-
+    user = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        related_name="student_profile",null=True,
+    blank=True
+    )
     roll = models.PositiveIntegerField(unique=True)
     name = models.CharField(max_length=100)
     age = models.PositiveSmallIntegerField()

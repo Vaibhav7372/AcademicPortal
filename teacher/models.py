@@ -1,19 +1,26 @@
 from django.db import models
+from django.contrib.auth.models import User
 from course.models import Course
 
 class Teacher(models.Model):
+    user = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name="teacher"
+    )
+
     name = models.CharField(max_length=100)
     email = models.EmailField(unique=True)
     phone = models.CharField(max_length=15)
     qualification = models.CharField(max_length=100)
-    experience = models.PositiveIntegerField(help_text="Years of experience")
+    experience = models.PositiveIntegerField()
     course = models.ForeignKey(
         Course,
         on_delete=models.SET_NULL,
-        null=True,
-        related_name='teachers'
+        null=True
     )
-    joining_date = models.DateField(auto_now_add=True)
     is_active = models.BooleanField(default=True)
 
     def __str__(self):
