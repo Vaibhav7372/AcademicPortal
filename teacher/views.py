@@ -1,3 +1,15 @@
+from django.contrib.auth.decorators import login_required, user_passes_test
 from django.shortcuts import render
 
-# Create your views here.
+def is_teacher(user):
+    return user.groups.filter(name="Teachers").exists()
+
+@login_required
+@user_passes_test(is_teacher)
+def teacher_dashboard(request):
+    teacher = getattr(request.user, "teacher", None)
+
+    context = {
+        "teacher": teacher,
+    }
+    return render(request, "teacher/dashboard.html", context)
