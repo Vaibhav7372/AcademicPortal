@@ -1,14 +1,17 @@
-{% extends "base.html" %}
-{% block content %}
+<h2>Teacher Dashboard</h2>
 
-<h2>Welcome, {{ student.name }}</h2>
+<p>
+    Logged in as:
+    <strong>{{ request.user.username }}</strong>
+</p>
 
-<ul>
-    <li>Roll No: {{ student.roll }}</li>
-    <li>City: {{ student.city }}</li>
-    <li>Status: {{ student.status }}</li>
-</ul>
-
-<a href="{% url 'logout' %}">Logout</a>
-
-{% endblock %}
+<table>
+    <tr>
+        <th>Student Name</th>
+    </tr>
+    {% for student in students %}
+        <tr>
+            <td>{{ student.name }}</td>
+        </tr>
+    {% endfor %}
+</table>

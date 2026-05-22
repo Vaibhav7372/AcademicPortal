@@ -1,0 +1,12 @@
+<h2>Student Dashboard</h2>
+
+<p>
+    Welcome,
+    <strong>{{ request.user.get_full_name|default:request.user.username }}</strong>
+</p>
+
+{% if student %}
+    <p>Student ID: {{ student.id }}</p>
+{% endif %}
+
+<a href="{% url 'logout' %}">Logout</a>

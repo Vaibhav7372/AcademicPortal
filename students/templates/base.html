@@ -33,7 +33,27 @@
             <ul class="navbar-nav ms-auto">
                 <li class="nav-item"><a class="nav-link" href="{% url 'index' %}">Home</a></li>
                 <li class="nav-item"><a class="nav-link" href="{% url 'student_form' %}">Students</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Login</a></li>
+              {% if user.is_authenticated %}
+    <li class="nav-item">
+        <span class="nav-link disabled">
+            Hello, {{ user.get_full_name|default:user.username }}
+        </span>
+    </li>
+    <li class="nav-item">
+        <form method="post" action="{% url 'logout' %}" class="d-inline">
+            {% csrf_token %}
+            <button type="submit" class="nav-link btn btn-link p-0 text-white">
+                Logout
+            </button>
+        </form>
+    </li>
+{% else %}
+    <li class="nav-item">
+        <a class="nav-link" href="{% url 'login' %}">Login</a>
+    </li>
+{% endif %}
+
+
             </ul>
         </div>
     </div>

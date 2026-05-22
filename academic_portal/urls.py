@@ -25,9 +25,9 @@ urlpatterns = [
     path("logout/", LogoutView.as_view(), name="logout"),
 
     # Dashboards
-    path("dashboard/", dashboard_router, name="dashboard"),
-    path("student/dashboard/", student_dashboard, name="student_dashboard"),
-    path("teacher/dashboard/", teacher_dashboard, name="teacher_dashboard"),
+   path("dashboard/", dashboard_router, name="dashboard"),
+   path("student/dashboard/", student_dashboard, name="student_dashboard"),
+   path("teacher/dashboard/", teacher_dashboard, name="teacher_dashboard"),
 ]
 
 if settings.DEBUG:

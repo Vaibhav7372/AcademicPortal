@@ -27,7 +27,7 @@ def dashboard_router(request):
     if request.user.groups.filter(name="Teachers").exists():
         return redirect("teacher_dashboard")
 
-    return redirect("admin:index")
+    return redirect("index")
 
 
 def is_student(user):
@@ -46,14 +46,14 @@ def student_dashboard(request):
     context = {
         "student": student,
     }
-    return render(request, "student/dashboard.html", context)
+    return render(request, "student_dashboard.html", context)
 
 
 @login_required
 @user_passes_test(is_teacher)
 def teacher_dashboard(request):
     students = Student.objects.all()
-    return render(request, "teacher/dashboard.html", {"students": students})
+    return render(request, "dashboard.html", {"students": students})
 
 
 # --------------------
@@ -65,7 +65,7 @@ def index(request):
     return render(request, "index.html", {"sliders": sliders})
 
 
-@login_required
+
 def student_form(request):
     students = Student.objects.all()
 
